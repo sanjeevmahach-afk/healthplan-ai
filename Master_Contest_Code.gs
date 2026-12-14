@@ -255,6 +255,18 @@ function getPartnerData(gid) {
     'vli amount oct':    parseFloat(match[34]) || 0,  // AI
     'second nop oct':    parseFloat(match[35]) || 0,  // AJ
     'online oct':        parseFloat(match[36]) || 0,  // AK
+    // November
+    'nov sourced':       parseFloat(match[37]) || 0,  // AL
+    'nov booked':        parseFloat(match[38]) || 0,  // AM
+    'nov offer':         match[39]             || 0,  // AN
+    'vli premium nov':   parseFloat(match[40]) || 0,  // AO
+    'vli % nov':         parseFloat(match[41]) || 0,  // AP
+    'vli amount nov':    parseFloat(match[42]) || 0,  // AQ
+    'online nov':        parseFloat(match[43]) || 0,  // AR
+    // 4 Mahine Mein Dubai (Dec-Mar, from the "Dec-Mar" tab)
+    'dubai sourced':     parseFloat(match[44]) || 0,  // AS — D-M Sourced
+    'dubai booked':      parseFloat(match[45]) || 0,  // AT — D-M Booked (weighted, Port at 50%)
+    'dubai offer':       (match[46] || '').toString().trim(), // AU — D-M Offer
   };
 }
 

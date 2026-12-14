@@ -333,7 +333,7 @@ function HomeScreen({ onNavigate }) {
   const totalDisplay = useCountUp(visits.total, 1400);
 
   const BANNERS = [
-    { src: "/Dubai_4_Mahine_Banner.png", alt: "4 Mahine Mai Dubai", fallbackTitle: "✈️ 4 Mahine Mai Dubai", fallbackSub: "Book Dec–Mar → Win a Dubai trip!", fallbackBg: "linear-gradient(135deg,#b45309,#7c2d12)" },
+    { src: "/Dubai_4_Mahine_Banner.png", alt: "4 Mahine Mein Dubai", fallbackTitle: "✈️ 4 Mahine Mein Dubai", fallbackSub: "Book Dec–Mar → Win a Dubai trip!", fallbackBg: "linear-gradient(135deg,#b45309,#7c2d12)" },
     { src: "/VLI_4__Banner.png",          alt: "VLI Health Payout",              fallbackTitle: "💰 VLI Health Payout", fallbackSub: "Earn up to 15% extra on health premium", fallbackBg: "linear-gradient(135deg,#dc2626,#b91c1c)" },
   ];
 
@@ -380,7 +380,7 @@ function HomeScreen({ onNavigate }) {
     },
     {
       title: "Contest Achievement",
-      desc: "Track Mahotsav, VLI and Online contest progress",
+      desc: "Track 4 Mahine Mein Dubai, VLI and Online contest progress",
       tab: "contests",
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">

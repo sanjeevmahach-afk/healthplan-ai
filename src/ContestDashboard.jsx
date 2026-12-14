@@ -58,6 +58,26 @@ const NOV_SLABS = [
 ];
 const NOV_TOTAL = 450000;
 
+/* ── SLABS — 4 MAHINE MEIN DUBAI (DJFM: payment 1 Dec'26–31 Mar'27, booking till 10 Apr'27) ──
+   Cumulative over 4 months; one reward per partner (highest slab). Port counted at 50%. */
+const DUBAI_SLABS = [
+  { min: 100000,  amt: "1L",   reward: "Rs.1K Reward"     },
+  { min: 200000,  amt: "2L",   reward: "Rs.5K Reward"     },
+  { min: 300000,  amt: "3L",   reward: "Rs.10K Reward"    },
+  { min: 450000,  amt: "4.5L", reward: "Rs.20K Reward"    },
+  { min: 600000,  amt: "6L",   reward: "Goa Trip 1 Pax"      },
+  { min: 900000,  amt: "9L",   reward: "Malaysia Trip 1 Pax" },
+  { min: 1100000, amt: "11L",  reward: "Dubai Trip 1 Pax"    },
+  { min: 1500000, amt: "15L",  reward: "Malaysia Trip 2 Pax" },
+  { min: 1800000, amt: "18L",  reward: "Dubai Trip 2 Pax"    },
+];
+const DUBAI_TOTAL = 1800000;
+const DUBAI_LOYALTY = [
+  { months: 4, reward: "Rs.10,000" },
+  { months: 3, reward: "Rs.5,000"  },
+  { months: 2, reward: "Rs.2,000"  },
+];
+
 
 
 /* ── HELPERS ─────────────────────────────────────────────────── */
@@ -434,6 +454,13 @@ export default function ContestDashboard() {
   const novBooked  = data ? parseRaw(data["nov booked"]  || 0) : 0;
   const { cur: nCur, nxt: nNxt } = getSlabInfo(novBooked, NOV_SLABS);
 
+  // 4 Mahine Mein Dubai (Dec–Mar) — Master AS sourced, AT booked (weighted), AU offer text
+  const dubaiSourced = data ? parseRaw(data["dubai sourced"] || 0) : 0;
+  const dubaiBooked  = data ? parseRaw(data["dubai booked"]  || 0) : 0;
+  const dubaiOfferRaw = data ? String(data["dubai offer"] || "").trim() : "";
+  const dubaiOffer = /[a-z0-9]/i.test(dubaiOfferRaw) && dubaiOfferRaw !== "0" ? dubaiOfferRaw : "";
+  const { cur: dCur, nxt: dNxt } = getSlabInfo(dubaiBooked, DUBAI_SLABS);
+
   // November VLI
   const vliPremNov = data ? parseRaw(data["vli premium nov"] || 0) : 0;
   const vliPctNov  = data ? parseRaw(data["vli % nov"]       || 0) : 0;
@@ -709,8 +736,55 @@ export default function ContestDashboard() {
 
             {/* ── ACCORDION HELPER ── */}
             {data && (() => {
-            const PAST_KEYS = ["gold", "jeeto-aug", "second-nop", "vli-aug", "multiyear", "online"];
+            const PAST_KEYS = ["gold", "jeeto-aug", "second-nop", "vli-aug", "multiyear", "online",
+              "oct-mahotsav", "vli-oct", "second-nop-oct", "online-oct",
+              "nov-mahotsav", "vli-nov", "online-nov"];
             const allContests = [{
+              key: "dubai-djfm",
+              title: "4 Mahine Mein Dubai",
+              period: "Payment 1 Dec'26–31 Mar'27 · Booking till 10 Apr'27",
+              badge: dubaiOffer || (dCur ? dCur.reward : dubaiBooked > 0 ? fmtL(dubaiBooked) + " counted" : "No bookings yet"),
+              badgeColor: dubaiOffer || dCur ? C.green : C.muted,
+              content: (
+                <div style={{ padding: "0 16px 16px", borderTop: `1px solid ${C.border}` }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginTop: "14px", marginBottom: "16px" }}>
+                    <StatTile label="Counted Premium" value={fmtL(dubaiBooked)} valueColor={C.red} />
+                    <StatTile label="Net Sourced Premium" value={fmtL(dubaiSourced)} valueColor={C.muted} />
+                  </div>
+                  <ProgressBar value={dubaiBooked} total={DUBAI_TOTAL} />
+                  <div style={{ marginTop: "12px", marginBottom: "12px", borderRadius: C.radiusSm, border: `1px solid ${C.border}`, overflow: "hidden" }}>
+                    {[...DUBAI_SLABS].reverse().map((s, i) => {
+                      const ach = dubaiBooked >= s.min;
+                      const isCur = dCur && dCur.min === s.min;
+                      return (
+                        <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center",
+                          padding: "7px 12px", fontSize: "12px",
+                          background: isCur ? C.greenLight : i % 2 ? C.bg : C.card,
+                          borderTop: i ? `1px solid ${C.border}` : "none" }}>
+                          <span style={{ fontWeight: 700, color: ach ? C.green : C.text }}>{s.amt}</span>
+                          <span style={{ fontWeight: isCur ? 700 : 500, color: ach ? C.green : C.muted }}>{ach ? "✓ " : ""}{s.reward}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div style={{ padding: "10px 12px", borderRadius: C.radiusSm, background: dNxt ? C.redLight : C.greenLight, border: `1px solid ${dNxt ? "#FECACA" : "#86EFAC"}`, fontSize: "12px", color: dNxt ? C.red : C.green }}>
+                    {dCur ? dNxt ? <>Unlocked <strong>{dCur.reward}</strong> — Book <strong>{fmtL(dNxt.min - dubaiBooked)} more</strong> for {dNxt.reward}</> : <strong>Top slab — Dubai Trip 2 Pax unlocked!</strong> : <>Book <strong>{fmtL(dNxt.min - dubaiBooked)} more</strong> to unlock <strong>{dNxt.reward}</strong></>}
+                  </div>
+                  <div style={{ marginTop: "14px", fontSize: "11px", fontWeight: 700, color: C.muted, textTransform: "uppercase", letterSpacing: "0.08em" }}>Loyalty Bonus</div>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "8px", marginTop: "6px" }}>
+                    {DUBAI_LOYALTY.map((l, i) => (
+                      <div key={i} style={{ background: C.bg, borderRadius: C.radiusSm, padding: "10px 6px", textAlign: "center" }}>
+                        <div style={{ fontSize: "10px", color: C.muted, fontWeight: 600 }}>Active {l.months} months</div>
+                        <div style={{ fontSize: "14px", fontWeight: 700, color: C.red, marginTop: "4px" }}>{l.reward}</div>
+                      </div>
+                    ))}
+                  </div>
+                  <div style={{ marginTop: "6px", fontSize: "10px", color: C.hint, lineHeight: 1.5 }}>A month counts as active when your actual premium in that month is above Rs.30K (Dec'26–Mar'27).</div>
+                  <div style={{ marginTop: "10px", fontSize: "10px", color: C.hint, lineHeight: 1.5 }}>Over and above existing VLI. Payment 1 Dec'26–31 Mar'27, booked till 10 Apr'27. New premium 100% weightage, Port 50%. New SI ≥ Rs.10L, Port SI ≥ Rs.15L. Renewal, PA, PSU, cancelled and 0% payout policies excluded. Policies counted in November Mahotsav excluded. Multi-year: full premium for Niva, Star, Magma, Care, HDFC, Aditya Birla, Bajaj, SBI and Cigna; first-year only for others. Slabs are cumulative; one reward per partner for the highest slab. Management decision final.</div>
+                  <a href="/Dubai_4_Mahine_Creative.jpg" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: "8px", fontSize: "11px", fontWeight: 600, color: C.red }}>View full contest creative →</a>
+                </div>
+              )
+            }, {
               key: "nov-mahotsav",
               title: "November Mahotsav",
               period: "Nov 2026 · Request 1–30 Nov · Booking till 10 Dec",
@@ -1188,8 +1262,8 @@ export default function ContestDashboard() {
             {/* Dates */}
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginTop: "20px" }}>
               {[
-                { label: "Nov Request Date", value: "1 Nov – 30 Nov 2026" },
-                { label: "Nov Booking Allowed Till", value: "10 Dec 2026" },
+                { label: "Dubai Payment Period", value: "1 Dec 2026 – 31 Mar 2027" },
+                { label: "Dubai Booking Allowed Till", value: "10 Apr 2027" },
               ].map((d, i) => (
                 <div key={i} style={{ background: C.card, borderRadius: C.radiusSm, padding: "10px 12px", boxShadow: C.shadow }}>
                   <div style={{ fontSize: "10px", color: C.muted, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>{d.label}</div>
