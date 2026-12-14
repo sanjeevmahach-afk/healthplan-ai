@@ -72,11 +72,6 @@ const DUBAI_SLABS = [
   { min: 1800000, amt: "18L",  reward: "Dubai Trip 2 Pax"    },
 ];
 const DUBAI_TOTAL = 1800000;
-const DUBAI_LOYALTY = [
-  { months: 4, reward: "Rs.10,000" },
-  { months: 3, reward: "Rs.5,000"  },
-  { months: 2, reward: "Rs.2,000"  },
-];
 
 
 
@@ -751,36 +746,10 @@ export default function ContestDashboard() {
                     <StatTile label="Counted Premium" value={fmtL(dubaiBooked)} valueColor={C.red} />
                     <StatTile label="Net Sourced Premium" value={fmtL(dubaiSourced)} valueColor={C.muted} />
                   </div>
-                  <ProgressBar value={dubaiBooked} total={DUBAI_TOTAL} />
-                  <div style={{ marginTop: "12px", marginBottom: "12px", borderRadius: C.radiusSm, border: `1px solid ${C.border}`, overflow: "hidden" }}>
-                    {[...DUBAI_SLABS].reverse().map((s, i) => {
-                      const ach = dubaiBooked >= s.min;
-                      const isCur = dCur && dCur.min === s.min;
-                      return (
-                        <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center",
-                          padding: "7px 12px", fontSize: "12px",
-                          background: isCur ? C.greenLight : i % 2 ? C.bg : C.card,
-                          borderTop: i ? `1px solid ${C.border}` : "none" }}>
-                          <span style={{ fontWeight: 700, color: ach ? C.green : C.text }}>{s.amt}</span>
-                          <span style={{ fontWeight: isCur ? 700 : 500, color: ach ? C.green : C.muted }}>{ach ? "✓ " : ""}{s.reward}</span>
-                        </div>
-                      );
-                    })}
-                  </div>
+                  <div style={{ marginBottom: "12px" }}><ProgressBar value={dubaiBooked} total={DUBAI_TOTAL} /></div>
                   <div style={{ padding: "10px 12px", borderRadius: C.radiusSm, background: dNxt ? C.redLight : C.greenLight, border: `1px solid ${dNxt ? "#FECACA" : "#86EFAC"}`, fontSize: "12px", color: dNxt ? C.red : C.green }}>
                     {dCur ? dNxt ? <>Unlocked <strong>{dCur.reward}</strong> — Book <strong>{fmtL(dNxt.min - dubaiBooked)} more</strong> for {dNxt.reward}</> : <strong>Top slab — Dubai Trip 2 Pax unlocked!</strong> : <>Book <strong>{fmtL(dNxt.min - dubaiBooked)} more</strong> to unlock <strong>{dNxt.reward}</strong></>}
                   </div>
-                  <div style={{ marginTop: "14px", fontSize: "11px", fontWeight: 700, color: C.muted, textTransform: "uppercase", letterSpacing: "0.08em" }}>Loyalty Bonus</div>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "8px", marginTop: "6px" }}>
-                    {DUBAI_LOYALTY.map((l, i) => (
-                      <div key={i} style={{ background: C.bg, borderRadius: C.radiusSm, padding: "10px 6px", textAlign: "center" }}>
-                        <div style={{ fontSize: "10px", color: C.muted, fontWeight: 600 }}>Active {l.months} months</div>
-                        <div style={{ fontSize: "14px", fontWeight: 700, color: C.red, marginTop: "4px" }}>{l.reward}</div>
-                      </div>
-                    ))}
-                  </div>
-                  <div style={{ marginTop: "6px", fontSize: "10px", color: C.hint, lineHeight: 1.5 }}>A month counts as active when your actual premium in that month is above Rs.30K (Dec'26–Mar'27).</div>
-                  <div style={{ marginTop: "10px", fontSize: "10px", color: C.hint, lineHeight: 1.5 }}>Over and above existing VLI. Payment 1 Dec'26–31 Mar'27, booked till 10 Apr'27. New premium 100% weightage, Port 50%. New SI ≥ Rs.10L, Port SI ≥ Rs.15L. Renewal, PA, PSU, cancelled and 0% payout policies excluded. Policies counted in November Mahotsav excluded. Multi-year: full premium for Niva, Star, Magma, Care, HDFC, Aditya Birla, Bajaj, SBI and Cigna; first-year only for others. Slabs are cumulative; one reward per partner for the highest slab. Management decision final.</div>
                   <a href="/Dubai_4_Mahine_Creative.jpg" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: "8px", fontSize: "11px", fontWeight: 600, color: C.red }}>View full contest creative →</a>
                 </div>
               )
