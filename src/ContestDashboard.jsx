@@ -76,11 +76,11 @@ const DUBAI_SLABS = [
   { min: 200000,  amt: "2L",   reward: "Rs.5K Reward",     short: "5K" },
   { min: 300000,  amt: "3L",   reward: "Rs.10K Reward",    short: "10K" },
   { min: 450000,  amt: "4.5L", reward: "Rs.20K Reward",    short: "20K" },
-  { min: 600000,  amt: "6L",   reward: "Goa Trip 1 Pax",      short: "Goa 1 Pax" },
-  { min: 900000,  amt: "9L",   reward: "Malaysia Trip 1 Pax", short: "Malaysia 1 Pax" },
-  { min: 1100000, amt: "11L",  reward: "Dubai Trip 1 Pax",    short: "Dubai 1 Pax" },
-  { min: 1500000, amt: "15L",  reward: "Malaysia Trip 2 Pax", short: "Malaysia 2 Pax", noMarker: true },
-  { min: 1800000, amt: "18L",  reward: "Dubai Trip 2 Pax",    short: "Dubai 2 Pax" },
+  { min: 600000,  amt: "6L",   reward: "Goa Trip 1 Pax",      short: "Goa", pax: "1 Pax" },
+  { min: 900000,  amt: "9L",   reward: "Malaysia Trip 1 Pax", short: "Malaysia", pax: "1 Pax" },
+  { min: 1100000, amt: "11L",  reward: "Dubai Trip 1 Pax",    short: "Dubai", pax: "1 Pax" },
+  { min: 1500000, amt: "15L",  reward: "Malaysia Trip 2 Pax", short: "Malaysia", pax: "2 Pax", noMarker: true },
+  { min: 1800000, amt: "18L",  reward: "Dubai Trip 2 Pax",    short: "Dubai", pax: "2 Pax" },
 ];
 
 
@@ -137,6 +137,7 @@ function MilestoneBar({ value, slabs, label, color = C.red, trackColor = "#E8ECF
     }
   }
   const w = 100 / (n + 0.5);
+  const hasPax = slabs.some(s => s.pax);
   return (
     <div style={{ marginBottom: "12px" }}>
       <div style={{ position: "relative", height: "8px", background: trackColor, borderRadius: "99px" }}>
@@ -145,12 +146,13 @@ function MilestoneBar({ value, slabs, label, color = C.red, trackColor = "#E8ECF
           <div key={i} style={{ position: "absolute", top: "1px", left: pos(i) + "%", width: "6px", height: "6px", marginLeft: "-3px", borderRadius: "50%", background: value >= s.min ? "#fff" : "#C9D1E0" }} />
         ))}
       </div>
-      <div style={{ position: "relative", height: "34px", marginTop: "5px" }}>
+      <div style={{ position: "relative", height: hasPax ? "36px" : "26px", marginTop: "5px" }}>
         {slabs.map((s, i) => {
           const ach = value >= s.min;
           return (
-            <div key={i} style={{ position: "absolute", left: (pos(i) - w / 2) + "%", width: w + "%", textAlign: "center", lineHeight: 1.15 }}>
+            <div key={i} style={{ position: "absolute", left: (pos(i) - w / 2) + "%", width: w + "%", textAlign: "center", lineHeight: 1.15, whiteSpace: "nowrap" }}>
               <div style={{ fontSize: "9px", fontWeight: 700, color: ach ? C.green : C.muted }}>{label(s)}</div>
+              {hasPax && <div style={{ fontSize: "9px", fontWeight: 700, color: ach ? C.green : C.muted }}>{s.pax || "\u00A0"}</div>}
               <div style={{ fontSize: "8px", fontWeight: 500, color: C.hint, marginTop: "1px" }}>{s.amt}</div>
             </div>
           );
