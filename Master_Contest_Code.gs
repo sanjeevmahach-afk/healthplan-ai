@@ -203,6 +203,17 @@ function getMasterLeaderboard(type, colIdx, topN) {
 }
 
 /* ── CONTEST: GID LOOKUP ──────────────────────────────────────── */
+// Numbers may come back as text with commas ("42,327") or percent signs ("3%").
+function toNum(v) {
+  if (typeof v === 'number') return v;
+  return parseFloat(String(v || '').replace(/[^\d.\-]/g, '')) || 0;
+}
+function toPct(v) {
+  if (typeof v === 'number') return v > 1 ? v / 100 : v;
+  const s = String(v || '');
+  const n = parseFloat(s.replace(/[^\d.\-]/g, '')) || 0;
+  return (s.indexOf('%') >= 0 || n > 1) ? n / 100 : n;
+}
 function getPartnerData(gid) {
   gid = gid.toString().toUpperCase().trim();
 
@@ -267,6 +278,10 @@ function getPartnerData(gid) {
     'dubai sourced':     parseFloat(match[44]) || 0,  // AS — D-M Sourced
     'dubai booked':      parseFloat(match[45]) || 0,  // AT — D-M Booked (weighted, Port at 50%)
     'dubai offer':       (match[46] || '').toString().trim(), // AU — D-M Offer
+    // December VLI
+    'vli premium dec':   toNum(match[47]),  // AV — December VLI Premium
+    'vli % dec':         toPct(match[48]),  // AW — Dec VLI % (returned as a fraction, e.g. 0.03)
+    'vli amount dec':    toNum(match[49]),  // AX — Dec VLI Amount
   };
 }
 
