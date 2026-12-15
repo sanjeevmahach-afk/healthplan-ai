@@ -458,6 +458,14 @@ export default function ContestDashboard() {
   const vliPctDisplayNov = vliPctNov > 0 ? (vliPctNov * 100).toFixed(0) + "%" : "0%";
   const { cur: vCurNov, nxt: vNxtNov } = getSlabInfo(vliPremNov, NOV_VLI_SLABS);
 
+  // December VLI — Master AV premium, AW %, AX amount (same slabs as Nov)
+  const vliPremDec = data ? parseRaw(data["vli premium dec"] || 0) : 0;
+  const vliPctDecRaw = data ? parseRaw(data["vli % dec"]     || 0) : 0;
+  const vliPctDec  = vliPctDecRaw > 1 ? vliPctDecRaw / 100 : vliPctDecRaw; // accept 0.03 or 3
+  const vliAmtDec  = data ? parseRaw(data["vli amount dec"]  || 0) : 0;
+  const vliPctDisplayDec = vliPctDec > 0 ? (vliPctDec * 100).toFixed(0) + "%" : "0%";
+  const { cur: vCurDec, nxt: vNxtDec } = getSlabInfo(vliPremDec, NOV_VLI_SLABS);
+
   // November Online Health Booking Contest (sheet holds the reward, Rs.500 max, not a count)
   const onlineNov = data ? (parseRaw(data["online nov"] || 0) > 0 ? 1 : 0) : 0;
 
@@ -686,6 +694,33 @@ export default function ContestDashboard() {
                     {dCur ? dNxt ? <>Unlocked <strong>{dCur.reward}</strong> — Book <strong>{fmtL(dNxt.min - dubaiBooked)} more</strong> for {dNxt.reward}</> : <strong>Top slab — Dubai Trip 2 Pax unlocked!</strong> : <>Book <strong>{fmtL(dNxt.min - dubaiBooked)} more</strong> to unlock <strong>{dNxt.reward}</strong></>}
                   </div>
                   <a href="/Dubai_4_Mahine_Creative.jpg" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: "8px", fontSize: "11px", fontWeight: 600, color: C.red }}>View full contest creative →</a>
+                </div>
+              )
+            }, {
+              key: "vli-dec",
+              title: "Health Payout Incentive (VLI)",
+              period: "Dec 2026 · Request 1–31 Dec · Upto 15% extra",
+              badge: vliPremDec > 0 ? (vCurDec ? vCurDec.pct + " extra" : fmtL(vliPremDec) + " premium") : "No premium yet",
+              badgeColor: vCurDec ? C.green : C.muted,
+              content: (
+                <div style={{ padding: "0 16px 16px", borderTop: `1px solid ${C.border}` }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "8px", marginTop: "14px", marginBottom: "16px" }}>
+                    <StatTile label="VLI Premium" value={fmtL(vliPremDec)} valueColor={C.red} />
+                    <StatTile label="VLI %" value={vliPctDisplayDec} valueColor={C.green} />
+                    <StatTile label="VLI Amount" value={"Rs." + Math.round(vliAmtDec).toLocaleString("en-IN")} valueColor={C.red} />
+                  </div>
+                  <ProgressBar value={vliPremDec} total={VLI_TOTAL} />
+                  <div style={{ position: "relative", height: "18px", marginTop: "4px", marginBottom: "12px" }}>
+                    {NOV_VLI_SLABS.map((s, i) => {
+                      const pct = Math.min(96, (s.min / VLI_TOTAL) * 100);
+                      const ach = vliPremDec >= s.min;
+                      return <div key={i} style={{ position: "absolute", left: pct + "%", transform: "translateX(-50%)", fontSize: "9px", fontWeight: 600, color: ach ? C.green : C.hint, whiteSpace: "nowrap" }}>{s.pct}</div>;
+                    })}
+                  </div>
+                  <div style={{ padding: "10px 12px", borderRadius: C.radiusSm, background: vNxtDec ? C.redLight : C.greenLight, border: `1px solid ${vNxtDec ? "#FECACA" : "#86EFAC"}`, fontSize: "12px", color: vNxtDec ? C.red : C.green }}>
+                    {vNxtDec ? <>Book <strong>{fmtL(vNxtDec.min - vliPremDec)} more</strong> to unlock {vNxtDec.pct} extra payout</> : <strong>Top VLI slab — earning 15% extra payout!</strong>}
+                  </div>
+                  <div style={{ marginTop: "10px", fontSize: "10px", color: C.hint, lineHeight: 1.5 }}>Request date 1–31 Dec 2026. Only New policies; PA, Port and Renewal excluded. Multi-tenure: first-year premium only. Payout released post FLP completion.</div>
                 </div>
               )
             }, {
