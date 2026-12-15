@@ -3,7 +3,7 @@ import { C } from './theme';
 import { Analytics } from "./analytics";
 
 const APPS_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbwOEskh5U07L6SerB9E2JBs-CI16pnjDddz3ChMqk7oDmRPOkcHKyjT6zvtU353a-N2/exec";
+  "https://script.google.com/macros/s/AKfycbxep7IHsPxYZ_-8zUQibcHYSWwMihBmtNO0k0JlZuuJwPTeYvaGoYu6c66lgqS3O91Q/exec";
 
 /* ── VLI SLABS — JULY ───────────────────────────────────────── */
 const VLI_SLABS = [
