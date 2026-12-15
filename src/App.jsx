@@ -161,7 +161,7 @@ export default function App() {
         if (dx > 80 && Math.abs(dy) < 60 && t.clientX - dx < 40) backToPOS();
         if (dy > 100 && Math.abs(dx) < 60) window.location.reload();
       } : undefined}>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 
       {/* ── HEADER — only shown in webview ── */}
       {isWebView && (
@@ -194,7 +194,7 @@ export default function App() {
       <style>{`
         * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
         body { margin: 0; background: ${C.bg}; }
-        input, select { font-family: ${C.font} !important; }
+        input, select, button, textarea { font-family: ${C.font} !important; }
       `}</style>
     </div>
   );
