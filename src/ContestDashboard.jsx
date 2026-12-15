@@ -85,6 +85,21 @@ const DUBAI_SLABS = [
 
 
 
+/* ── CARD THEMES (match the home-screen banners) ───────────── */
+const DUBAI_THEME = {
+  header: "linear-gradient(135deg, #52178B 0%, #6B21A8 100%)",
+  title: "#FFFFFF", sub: "rgba(255,255,255,0.78)", chevron: "#FCD34D",
+  badgeBg: "linear-gradient(135deg, #FDE68A 0%, #F59E0B 100%)", badgeColor: "#3B0764",
+  border: "#E9D5FF",
+};
+const VLI_THEME = {
+  header: "linear-gradient(135deg, #E8272A 0%, #B91C1C 100%)",
+  title: "#FFFFFF", sub: "rgba(255,255,255,0.82)", chevron: "#FFFFFF",
+  badgeBg: "#FFFFFF", badgeColor: "#C02023",
+  border: "#FECACA",
+};
+const PURPLE = "#6B21A8", PURPLE_LIGHT = "#F5F0FF", GOLD = "#B7791F";
+
 /* ── HELPERS ─────────────────────────────────────────────────── */
 function parseLakh(val) {
   if (!val && val !== 0) return 0;
@@ -122,7 +137,7 @@ function getSlabInfo(premium, slabs) {
 }
 
 /* ── MILESTONE BAR — evenly spaced markers, fill interpolated between slabs ── */
-function MilestoneBar({ value, slabs, label, color = C.red, trackColor = "#E8ECF4" }) {
+function MilestoneBar({ value, slabs, label, color = C.red, achColor = C.green, trackColor = "#E8ECF4" }) {
   const n = slabs.length;
   const pos = i => ((i + 1) / (n + 0.5)) * 100;
   let fill = 0;
@@ -151,8 +166,8 @@ function MilestoneBar({ value, slabs, label, color = C.red, trackColor = "#E8ECF
           const ach = value >= s.min;
           return (
             <div key={i} style={{ position: "absolute", left: (pos(i) - w / 2) + "%", width: w + "%", textAlign: "center", lineHeight: 1.15, whiteSpace: "nowrap" }}>
-              <div style={{ fontSize: "9px", fontWeight: 700, color: ach ? C.green : C.muted }}>{label(s)}</div>
-              {hasPax && <div style={{ fontSize: "9px", fontWeight: 700, color: ach ? C.green : C.muted }}>{s.pax || "\u00A0"}</div>}
+              <div style={{ fontSize: "8.5px", fontWeight: 600, letterSpacing: "-0.2px", color: ach ? achColor : C.muted }}>{label(s)}</div>
+              {hasPax && <div style={{ fontSize: "8.5px", fontWeight: 600, letterSpacing: "-0.2px", color: ach ? achColor : C.muted }}>{s.pax || "\u00A0"}</div>}
               <div style={{ fontSize: "8px", fontWeight: 500, color: C.hint, marginTop: "1px" }}>{s.amt}</div>
             </div>
           );
@@ -603,7 +618,7 @@ export default function ContestDashboard() {
 
       {/* PAGE HEADER */}
       <div style={{ background: C.card, padding: "20px 16px 16px", borderBottom: `1px solid ${C.border}` }}>
-        <div style={{ fontSize: "18px", fontWeight: 700, color: C.text }}>Contest Achievement</div>
+        <div style={{ fontSize: "21px", fontWeight: 700, color: C.red }}>Contest Achievement</div>
         <div style={{ fontSize: "13px", color: C.muted, marginTop: "2px" }}>Enter your GID to view live progress</div>
       </div>
 
@@ -628,7 +643,7 @@ export default function ContestDashboard() {
               onChange={e => setGid(e.target.value.toUpperCase())}
               onKeyDown={e => e.key === "Enter" && lookup()}
               placeholder="e.g. GID173676"
-              style={{ flex: 1, padding: "12px 14px", borderRadius: C.radiusSm,
+              style={{ flex: 1, minWidth: 0, padding: "12px 14px", borderRadius: C.radiusSm,
                 border: `1.5px solid ${error ? C.red : C.border}`, background: C.bg,
                 fontSize: "15px", color: C.text, fontWeight: 600, outline: "none",
                 letterSpacing: "1px", fontFamily: C.font }}/>
@@ -730,6 +745,7 @@ export default function ContestDashboard() {
             const PAST_KEYS = ["nov-mahotsav", "vli-nov", "online-nov", "oct-mahotsav", "vli-oct", "second-nop-oct", "online-oct"];
             const allContests = [{
               key: "dubai-djfm",
+              theme: DUBAI_THEME,
               title: "4 Mahine Mein Dubai",
               period: "Payment 1 Dec'26–31 Mar'27 · Booking till 10 Apr'27",
               badge: dubaiOffer || (dCur ? dCur.reward : dubaiBooked > 0 ? fmtL(dubaiBooked) + " counted" : "No bookings yet"),
@@ -737,18 +753,19 @@ export default function ContestDashboard() {
               content: (
                 <div style={{ padding: "0 16px 16px", borderTop: `1px solid ${C.border}` }}>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginTop: "14px", marginBottom: "16px" }}>
-                    <StatTile label="Counted Premium" value={fmtL(dubaiBooked)} valueColor={C.red} />
+                    <StatTile label="Counted Premium" value={fmtL(dubaiBooked)} valueColor={PURPLE} />
                     <StatTile label="Net Sourced Premium" value={fmtL(dubaiSourced)} valueColor={C.muted} />
                   </div>
-                  <MilestoneBar value={dubaiBooked} slabs={DUBAI_SLABS.filter(s => !s.noMarker)} label={s => s.short} />
-                  <div style={{ padding: "10px 12px", borderRadius: C.radiusSm, background: dNxt ? C.redLight : C.greenLight, border: `1px solid ${dNxt ? "#FECACA" : "#86EFAC"}`, fontSize: "12px", color: dNxt ? C.red : C.green }}>
+                  <MilestoneBar value={dubaiBooked} slabs={DUBAI_SLABS.filter(s => !s.noMarker)} label={s => s.short} color="linear-gradient(90deg, #6B21A8, #F59E0B)" achColor={GOLD} />
+                  <div style={{ padding: "10px 12px", borderRadius: C.radiusSm, background: dNxt ? PURPLE_LIGHT : C.greenLight, border: `1px solid ${dNxt ? "#E9D5FF" : "#86EFAC"}`, fontSize: "12px", color: dNxt ? PURPLE : C.green }}>
                     {dCur ? dNxt ? <>Unlocked <strong>{dCur.reward}</strong> — Book <strong>{fmtL(dNxt.min - dubaiBooked)} more</strong> for {dNxt.reward}</> : <strong>Top slab — Dubai Trip 2 Pax unlocked!</strong> : <>Book <strong>{fmtL(dNxt.min - dubaiBooked)} more</strong> to unlock <strong>{dNxt.reward}</strong></>}
                   </div>
-                  <a href="/Dubai_4_Mahine_Creative.jpg" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: "8px", fontSize: "11px", fontWeight: 600, color: C.red }}>View full contest creative →</a>
+                  <a href="/Dubai_4_Mahine_Creative.jpg" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginTop: "8px", fontSize: "11px", fontWeight: 600, color: PURPLE }}>View full contest creative →</a>
                 </div>
               )
             }, {
               key: "vli-dec",
+              theme: VLI_THEME,
               title: "Health Payout Incentive (VLI)",
               period: "Dec 2026 · Request 1–31 Dec · Upto 15% extra",
               badge: vliPctDec > 0 ? vliPctDisplayDec + " extra" : vliPremDec > 0 ? fmtL(vliPremDec) + " premium" : "No premium yet",
@@ -964,23 +981,24 @@ export default function ContestDashboard() {
             }];
             const renderContest = contest => {
               const isExpanded = expandedContest === contest.key;
+              const t = contest.theme;
               return (
-                <div key={contest.key} style={{ background: C.card, borderRadius: C.radius, boxShadow: C.shadow, marginBottom: "8px", overflow: "hidden" }}>
+                <div key={contest.key} style={{ background: C.card, borderRadius: C.radius, boxShadow: t ? "0 2px 10px rgba(0,0,0,0.10)" : C.shadow, marginBottom: "8px", overflow: "hidden", border: t ? `1px solid ${t.border}` : "none" }}>
                   <div onClick={() => setExpandedContest(isExpanded ? null : contest.key)}
-                    style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", cursor: "pointer", WebkitTapHighlightColor: "transparent" }}>
+                    style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", cursor: "pointer", WebkitTapHighlightColor: "transparent", background: t ? t.header : "transparent" }}>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: "13px", fontWeight: 700, color: C.text }}>{contest.title}</div>
-                      <div style={{ fontSize: "11px", color: C.muted, marginTop: "2px" }}>{contest.period}</div>
+                      <div style={{ fontSize: "13px", fontWeight: 700, color: t ? t.title : C.text }}>{contest.title}</div>
+                      <div style={{ fontSize: "11px", color: t ? t.sub : C.muted, marginTop: "2px" }}>{contest.period}</div>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
-                      <div style={{ fontSize: "11px", fontWeight: 700, color: contest.badgeColor,
-                        background: contest.badgeColor === C.green ? C.greenLight : contest.badgeColor === "#B8860B" ? "#FEF3C7" : "#F3F4F6",
+                      <div style={{ fontSize: "11px", fontWeight: 700, color: t ? t.badgeColor : contest.badgeColor,
+                        background: t ? t.badgeBg : contest.badgeColor === C.green ? C.greenLight : contest.badgeColor === "#B8860B" ? "#FEF3C7" : "#F3F4F6",
                         padding: "3px 8px", borderRadius: "99px", whiteSpace: "nowrap" }}>
                         {contest.badge}
                       </div>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
                         style={{ transform: isExpanded ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s", flexShrink: 0 }}>
-                        <path d="M6 9L12 15L18 9" stroke={C.muted} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        <path d="M6 9L12 15L18 9" stroke={t ? t.chevron : C.muted} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
                     </div>
                   </div>

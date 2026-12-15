@@ -451,7 +451,7 @@ export default function HealthRecommender({ onBack }) {
 
   return (
     <div style={{minHeight:"100vh",maxWidth:"480px",margin:"0 auto",background:C.bg,fontFamily:C.font}}>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 
       {/* ── HEADER ── */}
       <div style={{background:C.card,borderBottom:`1px solid ${C.border}`,padding:"14px 18px",position:"sticky",top:0,zIndex:100,boxShadow:"0 1px 4px rgba(0,0,0,0.06)"}}>

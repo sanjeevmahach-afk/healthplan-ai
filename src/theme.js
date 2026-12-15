@@ -17,5 +17,5 @@ export const C = {
   radius:     "12px",
   radiusSm:   "8px",
   radiusXs:   "6px",
-  font:       "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif",
+  font:       "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
 };
